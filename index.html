@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>HEPAY — Corporate Banking | Premium Finance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0704;
+      font-family: 'Inter', sans-serif;
+      padding: 1.5rem;
+    }
+
+    /* Main container - responsive */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Poster Card */
+    .poster {
+      background: radial-gradient(ellipse at 30% 40%, #1a1308, #050302);
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.9), 0 0 0 1px rgba(218,165,32,0.25);
+    }
+
+    /* Content padding */
+    .content {
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    /* Logo */
+    .logo {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .logo h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #F7E6B0, #E4B13A, #F9D976, #C99E2F);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    /* Headline */
+    .headline {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .headline h2 {
+      font-size: 1.6rem;
+      color: #FFE8B6;
+      font-weight: 700;
+    }
+    .headline p {
+      color: #EBC775;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* Feature badges */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .feature {
+      background: rgba(0,0,0,0.5);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 0.5px solid rgba(218,165,32,0.4);
+    }
+    .feature span:first-child { font-size: 1.3rem; }
+    .feature span:last-child { color: #FFEFC0; font-weight: 500; font-size: 0.85rem; }
+
+    /* Urgent Section */
+    .urgent {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(218,165,32,0.4);
+    }
+    .urgent-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .urgent-tag {
+      background: #B8860B;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #1a0f02;
+    }
+    .urgent-title {
+      color: #F5C542;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .limit-note {
+      color: #EBC06E;
+      font-size: 0.85rem;
+      border-left: 3px solid #D4AF37;
+      padding-left: 12px;
+      margin-bottom: 1rem;
+    }
+
+    /* Banks Grid */
+    .banks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+      margin: 1rem 0;
+    }
+    .bank {
+      background: rgba(0,0,0,0.4);
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 0.5px solid rgba(218,165,32,0.3);
+    }
+    .bank-name { color: #FFE9B6; font-size: 0.85rem; font-weight: 500; flex: 1; }
+    .bank-badge { font-size: 0.6rem; background: rgba(218,165,32,0.2); padding: 2px 8px; border-radius: 30px; color: #F0CA6A; }
+
+    /* Two columns for verification + agent */
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(218,165,32,0.2);
+      border-bottom: 1px solid rgba(218,165,32,0.2);
+    }
+    .info-box {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      padding: 0.8rem;
+    }
+    .info-box h4 { color: #F5C542; font-size: 0.85rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .info-box p { color: #FFE9B6; font-size: 0.85rem; }
+    .highlight { color: #F9D976; font-weight: 700; }
+
+    /* Contact row */
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .f2f {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212,175,55,0.12);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #EBC775;
+    }
+    .dm {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dm-user {
+      background: #1f1608;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      color: #F7D97A;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 0.5px solid #D4AF37;
+    }
+    .copy {
+      cursor: pointer;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    .copy:hover { opacity: 1; }
+
+    /* Links section */
+    .links {
+      background: rgba(0,0,0,0.5);
+      border-radius: 28px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 0.5px solid rgba(218,165,32,0.4);
+    }
+    .link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      padding: 0.5rem 0;
+    }
+    .link-item:first-child { border-bottom: 1px dashed rgba(218,165,32,0.2); padding-top: 0; }
+    .link-label { color: #F7D97A; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+    .telegram-link {
+      background: rgba(0,0,0,0.5);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      color: #FFE3A4;
+      text-decoration: none;
+      font-size: 0.8rem;
+      border: 0.5px solid rgba(218,165,32,0.5);
+    }
+    .telegram-link:hover { background: rgba(218,165,32,0.15); }
+
+    .separator {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #F5CB5C, #D4AF37, transparent);
+      margin: 1rem auto 0.5rem;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #B8963A;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 0.8rem; }
+      .content { padding: 1.2rem; }
+      .logo h1 { font-size: 3rem; }
+      .headline h2 { font-size: 1.2rem; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f1a0c;
+      color: #F9D976;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      border: 1px solid #D4AF37;
+      z-index: 1000;
+      animation: fadeIn 0.2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(10px);}
+      to { opacity: 1; transform: translateX(-50%) translateY(0);}
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="poster">
+    <div class="content">
+      <!-- HEPAY Logo -->
+      <div class="logo">
+        <h1>HEPAY</h1>
+      </div>
+      <div class="headline">
+        <h2>HEPAY OFFICIAL</h2>
+        <p>Smart Payments, Real Value</p>
+      </div>
+
+      <!-- Feature Icons -->
+      <div class="features">
+        <div class="feature"><span>🏅</span><span>Trusted</span></div>
+        <div class="feature"><span>⚡</span><span>Fast Transactions</span></div>
+        <div class="feature"><span>📢</span><span>Official Updates</span></div>
+        <div class="feature"><span>🤝</span><span>Strong Community</span></div>
+      </div>
+
+      <!-- Urgent Requirement Section -->
+      <div class="urgent">
+        <div class="urgent-header">
+          <div class="urgent-tag">🚨 URGENT</div>
+          <div class="urgent-title">Corporate Banking Accounts Required</div>
+        </div>
+        <div class="limit-note">
+          💰 Minimum daily transaction limit: ₹1 Crore (INR) | Bulk & Business Accounts
+        </div>
+
+        <!-- Banks List -->
+        <div class="banks-grid">
+          <div class="bank"><span class="bank-name">Bandhan Bank</span><span class="bank-badge">Corporate</span></div>
+          <div class="bank"><span class="bank-name">IndusInd Bank</span><span class="bank-badge">Corporate</span></div>
+          <div class="bank"><span class="bank-name">ICICI Bank</span><span class="bank-badge">Bulk Mode</span></div>
+          <div class="bank"><span class="bank-name">Yes Bank</span><span class="bank-badge">Business + Bulk</span></div>
+          <div class="bank"><span class="bank-name">Axis Bank NEO</span><span class="bank-badge">Corporate + Bulk</span></div>
+          <div class="bank"><span class="bank-name">AU Small Finance Bank</span><span class="bank-badge">Corporate</span></div>
+          <div class="bank"><span class="bank-name">Kotak Bank</span><span class="bank-badge">CMS + Maker/Checker</span></div>
+          <div class="bank"><span class="bank-name">Unity SFB</span><span class="bank-badge">Corporate</span></div>
+          <div class="bank"><span class="bank-name">IDFC First Bank</span><span class="bank-badge">Bulk Mode</span></div>
+          <div class="bank"><span class="bank-name">DBS Bank</span><span class="bank-badge">Corporate</span></div>
+          <div class="bank"><span class="bank-name">Central Bank of India</span><span class="bank-badge">CBI</span></div>
+          <div class="bank"><span class="bank-name">Bank of India</span><span class="bank-badge">BOI + Bulk</span></div>
+          <div class="bank"><span class="bank-name">Karur Vysya Bank</span><span class="bank-badge">KVB + CMS</span></div>
+          <div class="bank"><span class="bank-name">City Union Bank</span><span class="bank-badge">CUB</span></div>
+        </div>
+
+        <!-- Verification + Agent Program -->
+        <div class="two-col">
+          <div class="info-box">
+            <h4>🔐 Verification & Onboarding</h4>
+            <p>OTP verification workflow supported</p>
+            <p class="highlight">Security deposit: 5,000 USDT</p>
+          </div>
+          <div class="info-box">
+            <h4>🌍 City Agent Program</h4>
+            <p>Minimum deposit: <span class="highlight">10,000 USDT</span></p>
+            <p>Exclusive partnership benefits</p>
+          </div>
+        </div>
+
+        <!-- F2F and DM -->
+        <div class="contact-row">
+          <div class="f2f">
+            <span>✅</span> Face-to-Face (F2F) Available — Limited Locations
+          </div>
+          <div class="dm">
+            <span style="color:#EBC775;">📩 Contact / Submit Accounts:</span>
+            <div class="dm-user">@aakkka1</div>
+            <span class="copy" onclick="copyText('@aakkka1', 'Username copied!')">📋</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telegram Links -->
+      <div class="links">
+        <div class="link-item">
+          <div class="link-label"><span>📢</span> OFFICIAL CHANNEL</div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <a href="https://t.me/Hepay1" target="_blank" class="telegram-link">https://t.me/Hepay1</a>
+            <span class="copy" onclick="copyText('https://t.me/Hepay1', 'Channel link copied!')">📋</span>
+          </div>
+        </div>
+        <div class="link-item">
+          <div class="link-label"><span>💬</span> OFFICIAL GROUP</div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <a href="https://t.me/eiii6b" target="_blank" class="telegram-link">https://t.me/eiii6b</a>
+            <span class="copy" onclick="copyText('https://t.me/eiii6b', 'Group link copied!')">📋</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+      <div class="footer">
+        ✦ Premium Finance Ecosystem ✦ Corporate Banking Solutions ✦
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function copyText(text, msg) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(msg);
+    }).catch(() => {
+      showToast('Press Ctrl+C to copy');
+    });
+  }
+
+  function showToast(message) {
+    let existing = document.querySelector('.toast');
+    if(existing) existing.remove();
+    let toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerText = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 300);
+    }, 1800);
+  }
+</script>
+</body>
+</html>
